@@ -73,6 +73,7 @@
 
 <main>
     <h2>Add Student</h2>
+    <input type="text" id="rollNo" placeholder="Enter roll number">
     <input type="text" id="studentName" placeholder="Enter student name">
     <button onclick="addStudent()">Add</button>
 
@@ -83,6 +84,7 @@
     <table id="attendanceTable">
         <thead>
             <tr>
+                <th>Roll No</th>
                 <th>Student Name</th>
                 <th>Present</th>
                 <th>Absent</th>
@@ -98,9 +100,11 @@
     let students = [];
 
     function addStudent() {
+        let rollNo = document.getElementById("rollNo").value.trim();
         let name = document.getElementById("studentName").value.trim();
-        if(name === "") return alert("Please enter a student name.");
-        students.push({ name, present: 0, absent: 0, total: 0 });
+        if(rollNo === "" || name === "") return alert("Please enter roll number and student name.");
+        students.push({ rollNo, name, present: 0, absent: 0, total: 0 });
+        document.getElementById("rollNo").value = "";
         document.getElementById("studentName").value = "";
         renderTable();
     }
@@ -131,6 +135,7 @@
             let percentage = student.total > 0 ? ((student.present / student.total) * 100).toFixed(1) : 0;
             tbody.innerHTML += `
                 <tr>
+                    <td>${student.rollNo}</td>
                     <td>${student.name}</td>
                     <td class="present" onclick="markAttendance(${index}, 'present')">${student.present}</td>
                     <td class="absent" onclick="markAttendance(${index}, 'absent')">${student.absent}</td>
