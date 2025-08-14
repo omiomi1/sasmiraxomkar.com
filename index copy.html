@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasmira College BCA Attendance Tracker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background: #2c3e50;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+    main {
+        max-width: 800px;
+        margin: auto;
+        padding: 20px;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+    input, button {
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: #3498db;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #2980b9;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+    th, td {
+        padding: 8px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+    th {
+        background: #3498db;
+        color: white;
+    }
+    .present {
+        background: #2ecc71;
+        color: white;
+    }
+    .absent {
+        background: #e74c3c;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Sasmira College - BCA Attendance Tracker</h1>
+</header>
+
+<main>
+    <h2>Add Student</h2>
+    <input type="text" id="studentName" placeholder="Enter student name">
+    <button onclick="addStudent()">Add</button>
+
+    <h2>Mark Attendance</h2>
+    <button onclick="markAll('present')">Mark All Present</button>
+    <button onclick="markAll('absent')">Mark All Absent</button>
+
+    <table id="attendanceTable">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Total Classes</th>
+                <th>Attendance %</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</main>
+
+<script>
+    let students = [];
+
+    function addStudent() {
+        let name = document.getElementById("studentName").value.trim();
+        if(name === "") return alert("Please enter a student name.");
+        students.push({ name, present: 0, absent: 0, total: 0 });
+        document.getElementById("studentName").value = "";
+        renderTable();
+    }
+
+    function markAttendance(index, status) {
+        students[index].total++;
+        if(status === 'present') {
+            students[index].present++;
+        } else {
+            students[index].absent++;
+        }
+        renderTable();
+    }
+
+    function markAll(status) {
+        students.forEach(student => {
+            student.total++;
+            if(status === 'present') student.present++;
+            else student.absent++;
+        });
+        renderTable();
+    }
+
+    function renderTable() {
+        let tbody = document.querySelector("#attendanceTable tbody");
+        tbody.innerHTML = "";
+        students.forEach((student, index) => {
+            let percentage = student.total > 0 ? ((student.present / student.total) * 100).toFixed(1) : 0;
+            tbody.innerHTML += `
+                <tr>
+                    <td>${student.name}</td>
+                    <td class="present" onclick="markAttendance(${index}, 'present')">${student.present}</td>
+                    <td class="absent" onclick="markAttendance(${index}, 'absent')">${student.absent}</td>
+                    <td>${student.total}</td>
+                    <td>${percentage}%</td>
+                </tr>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>
